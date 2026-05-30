@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-ivory-50 text-stone-900 font-sans;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background-color: #C9A84C33;
+    color: #1C1917;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .gold-divider {
+    @apply block w-12 h-px bg-gold-500 mx-auto my-6;
+  }
+
+  .btn-primary {
+    @apply inline-block px-8 py-3 bg-stone-900 text-ivory-50 font-sans text-xs tracking-widest uppercase
+           transition-all duration-300 ease-luxury
+           hover:bg-gold-600 hover:tracking-wider cursor-pointer;
+  }
+
+  .btn-outline {
+    @apply inline-block px-8 py-3 border border-stone-900 text-stone-900 font-sans text-xs tracking-widest uppercase
+           transition-all duration-300 ease-luxury
+           hover:bg-stone-900 hover:text-ivory-50 cursor-pointer;
+  }
+
+  .product-card-img {
+    @apply w-full aspect-[3/4] object-cover transition-transform duration-700 ease-luxury;
+  }
+
+  .nav-link {
+    @apply text-xs tracking-widest uppercase text-stone-600
+           relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-px after:bg-gold-500
+           after:transition-all after:duration-300 hover:after:w-full hover:text-stone-900
+           transition-colors duration-200 cursor-pointer;
+  }
+}
+
+@layer utilities {
+  .text-gold { color: #C9A84C; }
+  .bg-gold-gradient {
+    background: linear-gradient(135deg, #D4AF37 0%, #C9A84C 50%, #E8C97A 100%);
+  }
+  .text-balance { text-wrap: balance; }
+}
+
+/* Marquee */
+@keyframes marqueeLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marqueeLeft 20s linear infinite; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #F5F0E8; }
+::-webkit-scrollbar-thumb { background: #C9A84C; border-radius: 3px; }
